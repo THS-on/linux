@@ -14,6 +14,19 @@ config BLK_DEV_NVME
 	  To compile this driver as a module, choose M here: the
 	  module will be called nvme.
 
+config NVME_PCI_TRACE
+	bool "NVMe PCI high-performance relay tracing"
+	depends on BLK_DEV_NVME && RELAY && DEBUG_FS
+	help
+	  Enables relay-based binary tracing of every NVMe PCI I/O submission
+	  and completion event.  Captures full 64-byte SQEs including PRP/SGL
+	  descriptor tables, CQEs with status and result, and nanosecond
+	  timestamps.  Per-device enable/disable is controlled via debugfs.
+	  The implementation is interrupt-safe and suitable for high-IOPS
+	  workloads.  Intended for workload capture and replay research.
+
+	  If unsure, say N.
+
 config NVME_MULTIPATH
 	bool "NVMe multipath support"
 	depends on NVME_CORE
